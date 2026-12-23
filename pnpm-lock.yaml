@@ -44,6 +44,9 @@ importers:
       '@fontsource-variable/public-sans':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource/ibm-plex-mono':
+        specifier: ^5.3.2
+        version: 5.3.2
       '@hookform/resolvers':
         specifier: ^7.0.26
         version: 7.0.26(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(zod@4.6.7)
@@ -257,6 +260,9 @@ packages:
 
   '@fontsource-variable/public-sans@5.3.1':
     resolution: {integrity: sha512-CqFfKAccDwwTjSB+8xcAyiCbOcd9V35/Jm/X01OjmAkzTX5+MO78vw09oNfX9qxYcdEf+/wTc0X0SjcEIkMXEQ==}
+
+  '@fontsource/ibm-plex-mono@5.3.2':
+    resolution: {integrity: sha512-FTiS2Eikv25AeMo5qslJhEAV4VWzREQE37VzgXCd3ekccNCGaegEhJdj+rPTvAIxNbshImF1GzOcLFQR9d6T/w==}
 
   '@hono/node-server@2.1.13':
     resolution: {integrity: sha512-/GunSCimhJKMmv3jREzs5qk1DlWxjETtyxlqsQBSEsG7LUUeVpD2VEwrDsCqU4jdedRodnhJpOHW/64iugnQiw==}
@@ -1036,6 +1042,8 @@ snapshots:
   '@fontsource-variable/plus-jakarta-sans@5.3.1': {}
 
   '@fontsource-variable/public-sans@5.3.1': {}
+
+  '@fontsource/ibm-plex-mono@5.3.2': {}
 
   '@hono/node-server@2.1.13(hono@5.0.5)':
     dependencies:

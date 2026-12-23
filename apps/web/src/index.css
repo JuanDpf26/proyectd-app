@@ -1,0 +1,276 @@
+@import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/public-sans";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+@theme {
+  --font-display: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Public Sans Variable", "Public Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Paleta institucional de la empresa (azules y blanco) */
+  --color-accent: #004C93;
+  --color-accent-hover: #00386F;
+  --color-accent-teal: #0B6B8F;
+  --color-accent-mid: #4B86B8;
+  --color-accent-cyan: #13A6D4;
+  --color-accent-sky: #C6D9E7;
+  --color-accent-tint: #DDE6F1;
+  --color-accent-line: #B8CEE4;
+  --color-wine: #63103C;
+
+  /* Superficies y bordes limpios en blanco y azul tenue */
+  --color-canvas: #F2F5FA;
+  --color-surface: #FFFFFF;
+  --color-subtle: #EAF0F7;
+  --color-line: #D5E0EC;
+  --color-line-strong: #B8C9DC;
+
+  /* Tinta */
+  --color-ink: #1F2937;
+  --color-ink-secondary: #4E5F75;
+  --color-ink-muted: #5B6B80;
+
+  /* Estados semánticos (siempre icono + texto, contraste AA >= 4.5:1) */
+  --color-ok: #18703D;
+  --color-ok-surface: #EEF8F2;
+  --color-ok-line: #B7DEC7;
+
+  --color-err: #C0392B;
+  --color-err-hover: #9C2C20;
+  --color-err-surface: #FDF1F0;
+  --color-err-line: #EAC0BC;
+
+  --color-warn: #8A5A10;
+  --color-warn-surface: #FCF6EA;
+  --color-warn-line: #EAD3A8;
+
+  --color-orange: #A64608;
+  --color-orange-surface: #FDF3EC;
+  --color-orange-line: #EFC6A8;
+
+  --color-info: #004C93;
+  --color-info-surface: #DBE8F6;
+  --color-info-line: #B8D1EC;
+
+  /* Sombras muy suaves */
+  --shadow-card: 0 1px 2px rgba(0, 56, 111, 0.04), 0 1px 3px rgba(31, 41, 55, 0.04);
+  --shadow-popover: 0 6px 20px rgba(0, 56, 111, 0.1), 0 2px 6px rgba(31, 41, 55, 0.06);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: var(--color-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Movimiento sobrio: 150-250ms ease-out */
+@keyframes surface-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes menu-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sheet-enter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdrop-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-surface-enter {
+  animation: surface-enter 180ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.animate-menu-enter {
+  animation: menu-enter 150ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.animate-sheet-enter {
+  animation: sheet-enter 220ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.animate-dialog-enter {
+  animation: dialog-enter 200ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.animate-backdrop-enter {
+  animation: backdrop-enter 160ms ease-out both;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Textura diagonal sutil para barras de avance de proyectos */
+.progress-striped {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0,
+    transparent 5px,
+    rgba(255, 255, 255, 0.24) 5px,
+    rgba(255, 255, 255, 0.24) 10px
+  );
+}
+
+.progress-brand-blue {
+  background-color: var(--color-accent);
+  background-image: linear-gradient(
+    90deg,
+    var(--color-accent-cyan) 0%,
+    var(--color-accent-teal) 45%,
+    var(--color-accent) 100%
+  );
+}
+
+.progress-brand-blue.progress-striped {
+  background-image:
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0,
+      transparent 5px,
+      rgba(255, 255, 255, 0.22) 5px,
+      rgba(255, 255, 255, 0.22) 10px
+    ),
+    linear-gradient(
+      90deg,
+      var(--color-accent-cyan) 0%,
+      var(--color-accent-teal) 45%,
+      var(--color-accent) 100%
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-surface-enter,
+  .animate-menu-enter,
+  .animate-sheet-enter,
+  .animate-dialog-enter,
+  .animate-backdrop-enter,
+  .animate-pulse {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  button,
+  a,
+  [role="menuitem"] {
+    transform: none !important;
+  }
+}
+
+/* Barras de desplazamiento discretas, delgadas y responsivas */
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.34) transparent;
+  scrollbar-gutter: stable;
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 6px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.32);
+  border-radius: 9999px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.52);
+}
+
+.app-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 76, 147, 0.28) transparent;
+}
+
+.app-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.app-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 6px;
+}
+
+.app-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 76, 147, 0.24);
+  border-radius: 9999px;
+}
+
+.app-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0, 76, 147, 0.44);
+}
+
