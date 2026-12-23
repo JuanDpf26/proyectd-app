@@ -3,6 +3,9 @@ import AdminHome from './features/admin/AdminHome';
 import AuditPage from './features/admin/AuditPage';
 import UsersPage from './features/admin/UsersPage';
 import LoginPage from './features/auth/LoginPage';
+import AppHome from './features/projects/AppHome';
+import ProjectDetailPage from './features/projects/ProjectDetailPage';
+import ProjectsListPage from './features/projects/ProjectsListPage';
 import { NAV } from './layouts/navigation';
 import { Shell } from './layouts/Shell';
 import { homeOf, surfaceOf, type Role } from './lib/roles';
@@ -35,7 +38,9 @@ export default function App() {
         <Route path="*" element={<InConstruction />} />
       </Route>
       <Route path="/app" element={<Guard surface="app" />}>
-        <Route index element={<InConstruction />} />
+        <Route index element={<AppHome />} />
+        <Route path="proyectos" element={<ProjectsListPage />} />
+        <Route path="proyectos/:id" element={<ProjectDetailPage />} />
         <Route path="*" element={<InConstruction />} />
       </Route>
       <Route path="*" element={<NotFound />} />
