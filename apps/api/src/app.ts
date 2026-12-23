@@ -8,6 +8,7 @@ import type { TokenService } from './auth/tokens.js';
 import type { Config } from './config.js';
 import type { Store } from './domain/store.js';
 import { HttpError, errorHandler } from './errors.js';
+import { projectsRoutes } from './routes/projects.js';
 import { usersRoutes } from './routes/users.js';
 
 interface Deps {
@@ -51,6 +52,7 @@ export function createApp({ config, store, tokens, allowedEmailDomains = ['ejemp
   v1.get('/me', (c) => c.json({ data: c.get('user') }));
   v1.route('/admin/users', new Hono<AppEnv>().use('*', requireRole(store, 'SUPER_ADMIN')).route('/', usersRoutes(store, allowedEmailDomains)));
   v1.get('/admin/audit', requireRole(store, 'SUPER_ADMIN'), (c) => c.json({ data: [...store.listAudit()].reverse() }));
+  v1.route('/projects', projectsRoutes(store));
   app.route('/api/v1', v1);
 
   app.notFound((c) => c.json({ error: 'No encontrado.', requestId: c.get('requestId') }, 404));
