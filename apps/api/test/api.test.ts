@@ -73,15 +73,15 @@ describe('roles y usuarios', () => {
   });
   it('no se desactiva la propia cuenta ni se baja de dos Super Admin', async () => {
     const t = await login('carla.ruiz');
-    expect((await call('/api/v1/admin/users/carla.ruiz/status', t, { method: 'PATCH', body: JSON.stringify({ status: 'inactivo' }) })).status).toBe(409);
-    expect((await call('/api/v1/admin/users/ivan.soto/status', t, { method: 'PATCH', body: JSON.stringify({ status: 'inactivo' }) })).status).toBe(409);
+    expect((await call('/api/v1/admin/users/usr-carla/status', t, { method: 'PATCH', body: JSON.stringify({ status: 'inactivo' }) })).status).toBe(409);
+    expect((await call('/api/v1/admin/users/usr-ivan/status', t, { method: 'PATCH', body: JSON.stringify({ status: 'inactivo' }) })).status).toBe(409);
   });
   it('desactivar un ingeniero lo deja fuera y se conserva el registro', async () => {
     const admin = await login('carla.ruiz');
     const t = await login('esteban.mora');
-    expect((await call('/api/v1/admin/users/esteban.mora/status', admin, { method: 'PATCH', body: JSON.stringify({ status: 'inactivo' }) })).status).toBe(200);
+    expect((await call('/api/v1/admin/users/usr-esteban/status', admin, { method: 'PATCH', body: JSON.stringify({ status: 'inactivo' }) })).status).toBe(200);
     expect((await call('/api/v1/me', t)).status).toBe(401);
     const list = (await (await call('/api/v1/admin/users', admin)).json()) as { data: { id: string }[] };
-    expect(list.data.some((u) => u.id === 'esteban.mora')).toBe(true);
+    expect(list.data.some((u) => u.id === 'usr-esteban')).toBe(true);
   });
 });

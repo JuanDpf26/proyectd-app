@@ -10,6 +10,9 @@ export interface User {
   role: Role;
   status: UserStatus;
   mfaEnabled: boolean;
+  locked?: boolean;
+  activeSessionsCount?: number;
+  invitationExpiresAt?: string | null;
   lastAccessAt: string | null;
   createdAt: string;
 }
@@ -19,8 +22,11 @@ export interface AuditEntry {
   at: string;
   actorId: string;
   actorName: string;
+  actorRole?: Role;
   action: string;
+  category?: string;
   target: string;
+  detail?: string;
   outcome: 'ok' | 'denegado';
   requestId: string;
 }

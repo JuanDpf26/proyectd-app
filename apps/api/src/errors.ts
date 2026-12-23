@@ -4,9 +4,10 @@ import { ZodError } from 'zod';
 
 export class HttpError extends Error {
   constructor(
-    public status: 400 | 401 | 403 | 404 | 409 | 422,
+    public status: 400 | 401 | 403 | 404 | 409 | 422 | 429,
     public publicMessage: string,
     public internalDetail?: string,
+    public code?: string,
   ) {
     super(publicMessage);
   }
@@ -17,7 +18,7 @@ export function errorHandler(err: Error, c: Context) {
   const requestId = c.get('requestId') as string;
   if (err instanceof HttpError) {
     if (err.internalDetail) console.warn(JSON.stringify({ requestId, evento: 'error.http', detalle: err.internalDetail }));
-    return c.json({ error: err.publicMessage, requestId }, err.status);
+    return c.json({ error: err.publicMessage, requestId, ...(err.code ? { code: err.code } : {}) }, err.status);
   }
   if (err instanceof ZodError) {
     return c.json({ error: 'Los datos enviados no son válidos.', requestId }, 422);

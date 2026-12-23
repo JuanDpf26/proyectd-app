@@ -7,6 +7,9 @@ const schema = z
     CORS_ORIGINS: z.string().default('http://localhost:3000'),
     OIDC_ISSUER: z.string().default(''),
     OIDC_AUDIENCE: z.string().default(''),
+    // Solo desarrollo: credenciales ficticias del ingreso local (en producción lo hace Cognito).
+    DEV_PASSWORD: z.string().min(8).default('Demo-1234'),
+    DEV_MFA_CODE: z.string().regex(/^\d{6}$/).default('123456'),
   })
   .superRefine((env, ctx) => {
     const origins = env.CORS_ORIGINS.split(',').map((o) => o.trim());

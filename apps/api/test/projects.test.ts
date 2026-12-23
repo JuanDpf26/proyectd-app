@@ -69,11 +69,11 @@ describe('proyectos y roles', () => {
   });
   it('la lista de ingenieros asignables solo incluye activos y es solo para la Jefa', async () => {
     const r = await json<{ data: { id: string }[] }>(await call('helena.rojas', '/projects/engineers'));
-    expect(r.data.map((x) => x.id)).toEqual(['esteban.mora']);
+    expect(r.data.map((x) => x.id)).toEqual(['usr-esteban']);
     expect((await call('esteban.mora', '/projects/engineers')).status).toBe(403);
   });
   it('solo se asignan ingenieros activos', async () => {
-    expect((await call('helena.rojas', '/projects/prj-portal/engineers', { method: 'PUT', body: { engineerIds: ['lucia.perez'] } })).status).toBe(422);
-    expect((await call('helena.rojas', '/projects/prj-portal/engineers', { method: 'PUT', body: { engineerIds: ['esteban.mora'] } })).status).toBe(200);
+    expect((await call('helena.rojas', '/projects/prj-portal/engineers', { method: 'PUT', body: { engineerIds: ['usr-lucia'] } })).status).toBe(422);
+    expect((await call('helena.rojas', '/projects/prj-portal/engineers', { method: 'PUT', body: { engineerIds: ['usr-esteban'] } })).status).toBe(200);
   });
 });

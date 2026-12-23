@@ -18,26 +18,32 @@ export interface Store {
 }
 
 const NOW = '2026-12-22T09:00:00Z';
-const seed = (id: string, fullName: string, role: User['role'], status: User['status'] = 'activo'): User => ({
+const seed = (id: string, email: string, fullName: string, role: User['role'], status: User['status'] = 'activo', extra: Partial<User> = {}): User => ({
   id,
   fullName,
-  email: `${id}@ejemplo.test`,
+  email: `${email}@ejemplo.test`,
   role,
   status,
-  mfaEnabled: status === 'activo',
+  mfaEnabled: status === 'activo' || status === 'inactivo',
+  locked: false,
+  activeSessionsCount: 0,
+  invitationExpiresAt: null,
   lastAccessAt: null,
   createdAt: NOW,
+  ...extra,
 });
 
 export function createStore(): Store {
   const users = new Map<string, User>(
     [
-      seed('carla.ruiz', 'Carla Ruiz', 'SUPER_ADMIN'),
-      seed('ivan.soto', 'Iván Soto', 'SUPER_ADMIN'),
-      seed('mateo.gil', 'Mateo Gil', 'SUPPORT'),
-      seed('helena.rojas', 'Helena Rojas', 'HEAD'),
-      seed('esteban.mora', 'Esteban Mora', 'ENGINEER'),
-      seed('lucia.perez', 'Lucía Pérez', 'ENGINEER', 'invitado'),
+      seed('usr-carla', 'carla.ruiz', 'Carla Ruiz', 'SUPER_ADMIN'),
+      seed('usr-ivan', 'ivan.soto', 'Iván Soto', 'SUPER_ADMIN'),
+      seed('usr-mateo', 'mateo.gil', 'Mateo Gil', 'SUPPORT'),
+      seed('usr-helena', 'helena.rojas', 'Helena Rojas', 'HEAD'),
+      seed('usr-esteban', 'esteban.mora', 'Esteban Mora', 'ENGINEER'),
+      seed('usr-laura', 'laura.pena', 'Laura Peña', 'ENGINEER', 'inactivo'),
+      seed('usr-diego', 'diego.vargas', 'Diego Vargas', 'ENGINEER', 'invitado', { invitationExpiresAt: '2026-12-18T12:30:00Z' }),
+      seed('usr-lucia', 'lucia.perez', 'Lucía Pérez', 'ENGINEER', 'invitado', { invitationExpiresAt: new Date(Date.now() + 5 * 864e5).toISOString() }),
     ].map((u) => [u.id, u]),
   );
   const projects = new Map<string, Project>(seedProjects().map((p) => [p.id, p]));
@@ -49,7 +55,7 @@ export function createStore(): Store {
     getUser: (id) => users.get(id),
     getUserByEmail: (email) => [...users.values()].find((u) => u.email === email.trim().toLowerCase()),
     saveUser: (u) => void users.set(u.id, u),
-    appendAudit: (e) => void audit.push({ ...e, id: `aud-${++seq}`, at: new Date().toISOString() }),
+    appendAudit: (e) => void audit.push({ ...e, actorRole: e.actorRole ?? users.get(e.actorId)?.role, id: `aud-${++seq}`, at: new Date().toISOString() }),
     listAudit: () => audit,
     listProjects: () => [...projects.values()],
     getProject: (id) => projects.get(id),
@@ -64,22 +70,22 @@ const proj = (id: string, name: string, kind: Project['kind'], hasApis: boolean,
 
 function seedProjects(): Project[] {
   return [
-    proj('prj-portal', 'Portal de citas web', 'software', true, true, ['esteban.mora']),
-    proj('prj-tablero', 'Tablero de indicadores', 'software', false, false, ['esteban.mora']),
-    proj('prj-autorizaciones', 'Mejora del proceso de autorizaciones', 'proceso', false, false, ['lucia.perez']),
+    proj('prj-portal', 'Portal de citas web', 'software', true, true, ['usr-esteban']),
+    proj('prj-tablero', 'Tablero de indicadores', 'software', false, false, ['usr-esteban']),
+    proj('prj-autorizaciones', 'Mejora del proceso de autorizaciones', 'proceso', false, false, ['usr-lucia']),
   ];
 }
 
 function seedDocuments(): DocumentRecord[] {
   let n = 0;
-  const d = (projectId: string, typeId: string, status: DocumentRecord['status'], by = 'esteban.mora'): DocumentRecord =>
+  const d = (projectId: string, typeId: string, status: DocumentRecord['status'], by = 'usr-esteban'): DocumentRecord =>
     ({ id: `doc-${++n}`, projectId, typeId, status, version: 1, uploadedBy: by, createdAt: NOW });
   return [
-    d('prj-portal', 'acta-inicio', 'aprobado', 'helena.rojas'), d('prj-portal', 'plan-trabajo', 'aprobado', 'helena.rojas'),
-    d('prj-portal', 'doc-requerimientos', 'aprobado', 'helena.rojas'), d('prj-portal', 'flujograma', 'aprobado', 'helena.rojas'),
-    d('prj-portal', 'acta-reunion', 'aprobado', 'helena.rojas'), d('prj-portal', 'mockups', 'pendiente'),
+    d('prj-portal', 'acta-inicio', 'aprobado', 'usr-helena'), d('prj-portal', 'plan-trabajo', 'aprobado', 'usr-helena'),
+    d('prj-portal', 'doc-requerimientos', 'aprobado', 'usr-helena'), d('prj-portal', 'flujograma', 'aprobado', 'usr-helena'),
+    d('prj-portal', 'acta-reunion', 'aprobado', 'usr-helena'), d('prj-portal', 'mockups', 'pendiente'),
     d('prj-portal', 'req-tecnicos', 'rechazado'), d('prj-portal', 'repositorio', 'aprobado'),
-    d('prj-tablero', 'acta-inicio', 'aprobado', 'helena.rojas'), d('prj-tablero', 'doc-requerimientos', 'pendiente'),
-    d('prj-autorizaciones', 'acta-inicio', 'aprobado', 'helena.rojas'),
+    d('prj-tablero', 'acta-inicio', 'aprobado', 'usr-helena'), d('prj-tablero', 'doc-requerimientos', 'pendiente'),
+    d('prj-autorizaciones', 'acta-inicio', 'aprobado', 'usr-helena'),
   ];
 }

@@ -8,6 +8,7 @@ import type { TokenService } from './auth/tokens.js';
 import type { Config } from './config.js';
 import type { Store } from './domain/store.js';
 import { HttpError, errorHandler } from './errors.js';
+import { devAuthRoutes } from './routes/auth.js';
 import { projectsRoutes } from './routes/projects.js';
 import { usersRoutes } from './routes/users.js';
 
@@ -47,9 +48,19 @@ export function createApp({ config, store, tokens, allowedEmailDomains = ['ejemp
     });
   }
 
+  if (tokens.issueDevToken) {
+    app.route('/api/v1/auth', devAuthRoutes(store, config, tokens.issueDevToken));
+  }
+
   const v1 = new Hono<AppEnv>();
   v1.use('*', authenticate(tokens, store));
   v1.get('/me', (c) => c.json({ data: c.get('user') }));
+  v1.post('/auth/logout', (c) => {
+    const user = c.get('user');
+    store.saveUser({ ...user, activeSessionsCount: Math.max(0, (user.activeSessionsCount ?? 1) - 1) });
+    store.appendAudit({ actorId: user.id, actorName: user.fullName, action: 'Cierre de sesión', category: 'acceso', target: 'Sesión', outcome: 'ok', requestId: c.get('requestId') });
+    return c.json({ data: { ok: true } });
+  });
   v1.route('/admin/users', new Hono<AppEnv>().use('*', requireRole(store, 'SUPER_ADMIN')).route('/', usersRoutes(store, allowedEmailDomains)));
   v1.get('/admin/audit', requireRole(store, 'SUPER_ADMIN'), (c) => c.json({ data: [...store.listAudit()].reverse() }));
   v1.route('/projects', projectsRoutes(store));
