@@ -270,6 +270,7 @@ export function LoginPage() {
               className="h-6 sm:h-7 w-auto max-w-[130px] sm:max-w-[165px] object-contain"
             />
           </div>
+          <img src="/logo-proyectd.svg" alt="" className="h-8 w-8 shrink-0 rounded-lg bg-white p-0.5" />
           <div className="leading-none min-w-0">
             <span className="font-display text-sm sm:text-base font-bold tracking-tight text-white block truncate">
               ProyecTD

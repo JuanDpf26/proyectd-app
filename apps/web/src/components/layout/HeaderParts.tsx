@@ -28,9 +28,9 @@ export function SidebarBrand({ homeTo, subtitle }: SidebarBrandProps) {
       >
         <span
           aria-hidden="true"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-accent font-display text-xs font-extrabold tracking-tight shadow-xs group-hover:bg-accent-tint transition-colors"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white shadow-xs group-hover:bg-accent-tint transition-colors"
         >
-          PT
+          <img src="/logo-proyectd.svg" alt="" className="h-7 w-7" />
         </span>
         <span className="min-w-0 flex flex-col leading-tight">
           <span className="font-display text-[15px] font-bold tracking-tight text-white truncate">
